@@ -31,6 +31,7 @@
   title: "",
   class: none,
   code: none,
+  section: none,
   institution: none,
   faculty: none,
   date: [#day #month #year],
@@ -47,7 +48,9 @@
         center+horizon,
         stack(dir: ttb, spacing: 0.5em,
           text( 14pt, weight: "bold", class ),
-          smallcaps(text( 12pt, weight: "semibold", code)),
+          smallcaps(text( 12pt, weight: "semibold", code))+
+                  text( 12pt, weight: "semibold", )[ --- ]+
+                  text( 12pt, weight: "semibold", section ),
           text( 12pt, institution ),
           text( 12pt, faculty),v(0.5em),
           text( 12pt, date)

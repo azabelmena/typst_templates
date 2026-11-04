@@ -5,7 +5,8 @@
 #show: doc => homework(
   title: [Homework #num],
   class: [Class Name here],
-  code: [MATE6967 --- 420],
+  code: [MATE6967],
+  section: [420],
   institution: [Your Institution],
   faculty: [Your Faculty],
   doc
