@@ -1,43 +1,124 @@
-// Stargazer theme.
-// Authors: Coekjan, QuadnucYard, OrangeX4
-// Inspired by https://github.com/Coekjan/touying-buaa and https://github.com/QuadnucYard/touying-theme-seu
+#import "@preview/touying:0.8.0": *
+#import "@preview/showybox:2.0.4": showybox
 
-#import "@preview/touying:0.8.0" : *
+#let color_primary = rgb("#ea233a")
+#let color_secondary = rgb("#ffffff")
+#let color_tertiary = rgb("#00ff00")
+#let color_quaternary = rgb("#0000ff")
+#let color_light = rgb("#ffffff")
+#let color_dark = rgb("#444444")
 
-#let _tblock(self: none, title: none, it) = {
-  grid(
-    columns: 1,
-    row-gutter: 0pt,
-    block(
-      fill: self.colors.primary-dark,
-      width: 100%,
-      radius: (top: 6pt),
-      inset: (top: 0.4em, bottom: 0.3em, left: 0.5em, right: 0.5em),
-      text(fill: self.colors.neutral-lightest, weight: "bold", title),
+#let definition(
+  body,
+) = {
+  showybox(
+    frame: (
+      border-color: color_dark,
+      title-color: color_primary,
+      body-color: color_primary.lighten(80%)
     ),
-
-    rect(
-      fill : rgb(
-        self.colors.primary-dark,
-      ),
-      width: 100%,
-      height: 4pt,
+    title-style: (
+      color: color_light,
+      weight: "bold",
+      align: left
     ),
-
-    block(
-      fill: self.colors.primary.lighten(90%),
-      width: 100%,
-      radius: (bottom: 6pt),
-      inset: (top: 0.4em, bottom: 0.5em, left: 0.5em, right: 0.5em),
-      it,
+    shadow: (
+      offset: 3pt,
     ),
+    title: "Definition",
+    body
   )
 }
 
-#let tblock(title: none, it) = touying-fn-wrapper-raw(
-  _tblock.with(title: title),
-  it,
-)
+#let theorem(
+  name: none,
+  body,
+) = {
+  showybox(
+    frame: (
+      border-color: color_dark,
+      title-color: color_primary,
+      body-color: color_primary.lighten(80%)
+    ),
+    title-style: (
+      color: color_light,
+      weight: "bold",
+      align: left
+    ),
+    shadow: (
+      offset: 3pt,
+    ),
+    title: {
+      if (name != none){
+        "Theorem"+[ (#name)]
+      }
+      else{
+        "Theorem"
+      }
+    },
+    body
+  )
+}
+
+#let lemma(
+  name: none,
+  body,
+) = {
+  showybox(
+    frame: (
+      border-color: color_dark,
+      title-color: color_quaternary.lighten(20%),
+      body-color: color_quaternary.lighten(80%)
+    ),
+    title-style: (
+      color: color_light,
+      weight: "bold",
+      align: left
+    ),
+    shadow: (
+      offset: 3pt,
+    ),
+    title: {
+      if (name != none){
+        "Lemma"+[ (#name)]
+      }
+      else{
+        "Lemma"
+      }
+    },
+    body
+  )
+}
+
+#let corollary(
+  name: none,
+  body,
+) = {
+  showybox(
+    frame: (
+      border-color: color_dark,
+      title-color: color_quaternary.lighten(20%),
+      body-color: color_quaternary.lighten(80%)
+    ),
+    title-style: (
+      color: color_light,
+      weight: "bold",
+      align: left
+    ),
+    shadow: (
+      offset: 3pt,
+    ),
+    title: {
+      if (name != none){
+        "Corollary"+[ (#name)]
+      }
+      else{
+        "Corollary"
+      }
+    },
+    body
+  )
+}
 
 #let slide(
   title: auto,
@@ -369,15 +450,14 @@
         body
       },
       alert: utils.alert-with-primary-color,
-      tblock: _tblock,
     ),
     config-colors(
-      primary: rgb("#ea233a"),
-      primary-dark: rgb("#d40000"),
-      secondary: rgb("#ffffff"),
-      tertiary: rgb("#444444"),
-      neutral-lightest: rgb("#ffffff"),
-      neutral-darkest: rgb("#444444"),
+      primary: color_primary,
+      primary-dark: color_primary.darken(50%),
+      secondary: color_secondary,
+      tertiary: color_tertiary,
+      neutral-lightest: color_light,
+      neutral-darkest: color_dark,
     ),
     // save the variables for later use
     config-store(

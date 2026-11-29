@@ -1,17 +1,15 @@
-#import "@preview/touying:0.8.0": *
 #import "./stargazer.typ" : *
-
-#import "@preview/theorion:0.6.0": *
-#import cosmos.clouds: *
 
 #show: stargazer-theme.with(
   aspect-ratio: "4-3",
-  config-common( new-section-slide-fn: none ),
+  config-common(
+    new-section-slide-fn: none,
+  ),
   config-info(
-    title: [Your Title Here],
-    author: [Author Names],
+    title: [Quantum Error-Correction using Stabalizer Codes over Small Fields],
+    author: [Alec S. Zabel-Mena],
     date: datetime.today().display("[day] [month repr:long] [year]"),
-    institution: [Institute],
+    institution: [Universidad de Puerto Rico, Río Piedras],
     logo: emoji.school,
   ),
   progress-bar: false,
@@ -25,9 +23,30 @@
 == Outline <touying:hidden>
 #components.adaptive-columns(outline(title: none, indent: 1em))
 
-= Section 1
-+ Hi #pause
-+ Oogly Boogly
-== Section 1.1.
+= Background
+== Coding Theory Background
 
-= Section 2.
+#pause
+
+#definition[
+  Hi
+]
+
+#lemma[
+  Another lemma
+]
+
+#theorem(name: [Euclid's Theorem])[
+  There are infinitely many prime numbers!
+]
+#corollary[]
+
+#pause
+
+== Algebraic Geometry Codes
+
+= Go-Up Codes
+
+= Quantum Stabalizers Codes
+== Hermitian and Trace-Hermitian Self-Orthogonal Codes
+== Self-Orthogonal Hyperbolic Codes
